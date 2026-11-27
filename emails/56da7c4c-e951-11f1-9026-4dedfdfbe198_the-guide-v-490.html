@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8">
+<!-- Sets size and scale of the viewport. -->
+<meta name="viewport" content="width=device-width" initial-scale="1">
+<!-- IE=Edge makes good things happen on Windows Phones. -->
+<!--[if !mso]>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<![endif]-->
+<!-- Disables auto-scaling in iOS Mail 10. -->
+<meta name="x-apple-disable-message-reformatting">
+<!-- Will display in auto-preview area in some clients. -->
+<title></title>
+<!-- Desktop Outlook defaults to Times New Roman. Forces a less obscene fallback font. -->
+<!--[if mso]>
+<style>
+* { font-family: sans-serif !important; }
+</style>
+<![endif]-->
+<!-- Webfont reference. -->
+<!--[if !mso]><!-->
+<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,700" rel="stylesheet">
+<!--<![endif]-->
+<style>
+/* Box sizing. Gets decent support. */
+*,
+*:after,
+*:before {
+-webkit-box-sizing: border-box;
+-moz-box-sizing: border-box;
+box-sizing: border-box;
+}
+/* Prevents small text resizing. */
+* {
+-ms-text-size-adjust: 100%;
+-webkit-text-size-adjust: 100%;
+}
+/* Basic reset. Removes default spacing around emails in various clients. */
+html,
+body,
+.document {
+width: 100% !important;
+margin: 0;
+padding: 0;
+}
+/* Improves text rendering when supported. */
+body {
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+text-rendering: optimizeLegibility;
+}
+/* Centers email to device width in Android 4.4. */
+div[style*="margin: 16px 0"] {
+margin: 0 !important;
+}
+/* Removes added spacing within tables in Outlook. */
+table,
+td {
+mso-table-lspace: 0pt;
+mso-table-rspace: 0pt;
+padding: 0;
+}
+/* Removes added spacing within tables in WebKit. */
+table {
+border-spacing: 0;
+border-collapse: collapse;
+table-layout: fixed;
+margin: 0 auto;
+}
+/* Responsive images. Improves rendering of scaled images in IE. */
+img {
+-ms-interpolation-mode: bicubic;
+max-width: 100%;
+border: 0;
+}
+/* Overrules triggered links in iOS. */
+*[x-apple-data-detectors] {
+color: inherit !important;
+text-decoration: none !important;
+}
+/* Overrules triggered links in Gmail. */
+.x-gmail-data-detectors,
+.x-gmail-data-detectors *,
+.aBn {
+border-bottom: 0 !important;
+cursor: default !important;
+}
+/* Define font */
+body,
+html,
+td {
+font-family: "Courier New", Courier, "Lucida Sans Typewriter", "Lucida Typewriter", monospace;/* Font family */
+color: rgb(0, 0, 0);/* Font color */
+}
+a, .container a{
+color: #000000; /* Link color */
+text-decoration: underline; /* Link decoration */
+}
+/* Media queries o' doom. */
+@media screen and (max-width: 450px) {
+/* Transitions container to a fluid layout. */
+.container {
+width: 100%;
+margin: auto;
+}
+/* Collapses table cells into full-width rows. */
+.stack {
+display: block!important;
+width: 100%!important;
+max-width: 100%!important;
+}
+/* Centers and expands CTA. */
+.eo-button{
+width: 100%!important;
+text-align: center;
+margin: auto!important;
+}
+.eo-button td, .eo-button tr {
+display: block!important;
+}
+}
+</style>
+<style id="v3-editor-styles">
+.emoji {
+font-family: EmojiMart, 'Segoe UI Emoji', 'Segoe UI Symbol', 'Segoe UI', 'Apple Color Emoji', 'Twemoji Mozilla', 'Noto Color Emoji', 'Android Emoji';
+}
+.text-block li {
+/* The web Gmail client will add 0.6em of bottom padding to each list item. */
+/* This overrides that, so the list is rendered as in the editor. */
+padding-bottom: 0!important;
+}
+.text-block ul[data-position='inside'] li > div,
+.text-block ol[data-position='inside'] li > div {
+display: inline;
+}
+.text-block ul[data-position='inside'] li > div ~ div,
+.text-block ol[data-position='inside'] li > div ~ div {
+display: block;
+}
+.text-block {
+word-wrap: break-word;
+}
+</style></head>
+<body style="color: rgb(0, 0, 0); font-family: &quot;Courier New&quot;, Courier, &quot;Lucida Sans Typewriter&quot;, &quot;Lucida Typewriter&quot;, monospace; font-size: 18px; background-color: #dadadb;" eo-background="" class="" bgcolor="#dadadb">
+		<div id="archive-nav" style="background-color:#6e6e6e;padding:14px 20px;font-family:'Courier New',monospace;">
+			<a href="../archive.html" style="color:#ffffff;font-weight:700;font-size:17px;letter-spacing:0.5px;text-transform:uppercase;text-decoration:none;">technoqueers</a><span style="color:rgba(255,255,255,0.35);font-weight:700;font-size:17px;">&nbsp;/&nbsp;</span><span style="color:rgba(255,255,255,0.5);font-weight:700;font-size:17px;letter-spacing:0.5px;text-transform:uppercase;">archive</span>
+		</div>
+
+<!-- Preheader text. Visible in inbox preview, not in email body. -->
+<div style="display: none; max-height: 0px; overflow: hidden;">
+{{PreviewText}}
+</div>
+<!-- Hack to manage presentation of preheader text. -->
+<div style="display: none; max-height: 0px; overflow: hidden;">{% if PreviewText %}&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;{% endif %}</div>
+<table role="presentation" class="document" align="center">
+<tbody>
+<tr>
+<td valign="top">
+<!-- Main -->
+<table role="presentation" class="container" eo-background-container="" style="margin: 0px auto;" width="650" cellspacing="0" cellpadding="0" border="0" align="center">
+<tbody>
+<tr class="inner-body">
+<td>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" align="center">
+<!-- Header!-->
+<tbody>
+<tr class="header">
+<td class="container" style="background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;" eo-header="" bgcolor="">
+<table role="presentation" width="100%">
+<tbody>
+<tr>
+<td class="container" eo-row-container="">
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<!--Main body-->
+<tr style="" eo-body="" bgcolor="">
+<td class="container" eo-row-container="">
+<table role="presentation" class="container" style="margin-bottom: 0px; position: static; padding-top: 5px; padding-bottom: 5px;" eo-row="one-column" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 0px 0px 15px;" eo-block-container="" width="100%"><table style="
+table-layout: fixed;
+width: 100%;
+" eo-block="divider" role="presentation" aria="hidden" width="100%" bgcolor="">
+<tbody>
+<tr>
+<td style="min-width: 100%; padding-top: 50px; padding-bottom: 0px;">
+<table style="border-top: 1px rgb(220, 214, 209); border-collapse: collapse; width: 100%;" cellspacing="0" cellpadding="0" border="0" align="center">
+<tbody>
+<tr>
+<td>
+<span></span>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" class="container" style="margin-bottom: 10px; margin-top: 10px; position: static;" eo-block="logo" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="hero" style="border-collapse: collapse; border-spacing: 0px; margin: 0px; padding: 0px 10px;" valign="top" align="center">
+<a href="https://technoqueers.com/">
+<img alt="" style="width: 100%; max-width: 100%; object-fit: cover; padding: 0px; outline: none; border: medium; display: block;" src="https://gallery.eocampaign1.com/62a6a8da-856c-11ee-aacc-278c4c25eb7d%2F1700244235279-183c2c69-d64d-0ea8-4366-84afa6db964c.png" width="650">
+</a>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td>
+<table role="presentation" class="container" eo-background-container="" style="margin: 0px auto;" eo-footer="" width="650" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<!-- Footer -->
+<tbody><tr>
+<td class="container" eo-row-container=""><table class="container" style="margin-bottom: 0; position: static;padding-top: 5px; padding-bottom: 5px" eo-row="one-column" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 0 15px 15px;" eo-block-container="" width="100%"><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 15px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><a target="_blank" rel="noopener noreferrer" href="https://soundcloud.com/technoqueers/likes">+ </a><a target="_blank" rel="noopener noreferrer" href="https://soundcloud.com/technoqueers/likes" style="color: rgb(0, 0, 0);">mixes of the week +</a></div><div style="text-align: center;"><br></div><div style="text-align: center;"><a target="_blank" rel="noopener noreferrer nofollow" href="https://docs.google.com/forms/d/e/1FAIpQLSf2ZLv0drnZBChl8Xeikf_B-rthXWjA6lY9ErG5HnrL6y6Mug/viewform">+ anonymous feedback form +</a></div><div style="text-align: center;"><br></div><div style="text-align: center;"><a target="_blank" rel="noopener noreferrer nofollow" href="{{WebVersionURL}}">view this email in your browser</a></div></div>
+</td>
+</tr>
+</tbody>
+</table><table style="
+table-layout: fixed;
+width: 100%;
+" eo-block="divider" role="presentation" aria="hidden" width="100%" bgcolor="">
+<tbody>
+<tr>
+<td style="min-width:100%;padding-top:15px; padding-bottom:15px;">
+<table style="border-top: 1px rgb(220, 214, 209); border-collapse: collapse; width: 100%;" cellspacing="0" cellpadding="0" border="0" align="center">
+<tbody>
+<tr>
+<td>
+<span></span>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table><table class="container" style="margin-bottom: 5px;margin-top: 5px;" eo-block="image" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="hero" style="border-collapse: collapse; border-spacing: 0; margin: 0;padding: 0;" valign="top" align="center">
+<img src="https://gallery.eomail4.com/62a6a8da-856c-11ee-aacc-278c4c25eb7d%2F01a0a674-9ab1-73f0-9db9-def847af69b4.png" style="
+width: 100%;
+max-width: 100%;
+object-fit: cover;
+padding: 0;
+outline: none;
+border: none;
+display: block;
+" width="620">
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 15px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/29s5zx?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Club Night</u></a> [Acemo, Swami Sound, Geng Ptp, Princess Peggie] [Nowadays] [10p-6a]</div><div><br></div><div>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/w12ej9?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Minty Boi Presents: Boy2000 In New York</u></a> [Boy2000, Tlim Shug] [T-P] [7-10:30p]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/d7vfbn?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Divas &amp; Dons</u></a> [Funk Flex, Eden Bekele, Teigh, Dada Cozmic, DJ Ultra Violet] [Paragon] [9:30p-3a]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/0cc06f?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Latin Rave Culture</u></a> [DJ Guari, Angie Rey, Refilled, Nas Leber] [Bossa] [10p-4a]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/zjvrwm?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Night &amp; Day</u></a> [Janina, Peachlyfe, Yazzus, Adriana Ruas, Alfonsvs, 98dots] [Signal] [10p-2p]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/bwm3vk?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Love Games</u></a> [Dee Diggs, Lauren Murada, Finn Jones, Benny Soto, Frantz] [GR] [10p-5a]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/5kncqs?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26">Lemon Verbena, Mitch Ferrino</a> [Animal] [10p-4a]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/5t1n86?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26">Anthony Linell, Jin Synth, Trailcam, 320, R Gamble, DJ Scallywag</a>&nbsp;[PR] [11p-4a]</div><div><br></div><div>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/s6f9j2?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26">Lauren Flax, Tommy Hart, Ben Wagner</a> [Rawhide] [9p-4a]</div></div>
+</td>
+</tr>
+</tbody>
+</table><table style="
+table-layout: fixed;
+width: 100%;
+" eo-block="divider" role="presentation" aria="hidden" width="100%" bgcolor="">
+<tbody>
+<tr>
+<td style="min-width:100%;padding-top:15px; padding-bottom:15px;">
+<table style="border-top: 1px rgb(220, 214, 209); border-collapse: collapse; width: 100%;" cellspacing="0" cellpadding="0" border="0" align="center">
+<tbody>
+<tr>
+<td>
+<span></span>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table><table class="container" style="margin-bottom: 5px;margin-top: 5px;" eo-block="image" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="hero" style="border-collapse: collapse; border-spacing: 0; margin: 0;padding: 0;" valign="top" align="center">
+<img src="https://gallery.eomail4.com/62a6a8da-856c-11ee-aacc-278c4c25eb7d%2F01a0a674-f5dc-771e-b298-2792e81260d3.png" style="
+width: 100%;
+max-width: 100%;
+object-fit: cover;
+padding: 0;
+outline: none;
+border: none;
+display: block;
+" width="620">
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 15px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/r3y6em?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Sandia: Family Affair</u></a> [Bendito, Jeremy Giros, /kata/, Miss Gypsy] [Nowadays] [2-9p] [<span style="font-size: 14px;"><em>SanDia focuses on bringing House culture back to its roots: social and freestyle dancing, community-centered parties, and a mutual love and respect for the music between dancer and DJ. SanDia is known for Soulful, Latin, and Afro-House music, community, and "real dancing"</em></span>]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/x3cnxe?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Livwutang</u></a> [Nowadays] [10p-6a]</div><div>&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</div><div>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/zbk4x1?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Pressure</u></a> [Derrick Carter, Rush Davis, Charlene Incarnate [live], Feonix, Skin Contact, Human Plushie, Trinity Forever, Verbal Animal X Von [live]] [Paragon] [9:30p-3a]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/p2j27w?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Pan!c Room X DJ Swisha</u></a> [DJ Swisha, Waddle, Y2aura, Nijeii] [Bossa] [10p-4a]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/85kmpf?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Galcher Lustwerk [live], Acemo, Lauren Flax, Devoye</u></a> [Signal] [10p-5a]</div><div><br></div><div>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.instagram.com/p/Dfn3NIutsBP/">Black Market presents Birthrite</a> [Wemi, Blaize, Worthy, Fried Plátano] [270 Meserole] [10p-6a]</div><div><br></div><div>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/pkbpkt?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Mph – New York, Forever</u></a> [Mph, Honey Bun, Home Room] [KDC] [10p-4a]</div><div><br></div><div>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/gkkjah?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Dickappointment</u></a> [Tromac, Kenni Javon, Libby Brothers] [Elsewhere] [10:30p-3a]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/pn4z1s?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Shekdash, Daiyah, Redirect Ft Okocz, Hndrnc b2b Erik Braun, Skoglund</u></a> [GR] [10p-5a]</div><div><br></div><div>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/4tf4qy?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Fernandito, Kevin Aviance</u></a> [Animal] [4p-4a]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/c7mna3?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Friendsgiving</u></a> [Boyyyish, Haruka, Kandylion] [Bar Milagro] [10p-4a]</div><div><br></div><div>+&nbsp;<a target="_blank" rel="noopener noreferrer nofollow" href="https://culdesac.nyc/book">SWEAT #17: A Sauna &amp; Sound Pop Up</a> [Imefertiti, Akanbi] [Domino Park] [10a-8p] [<span style="font-size: 14px;"><em>Additional sauna sessions on Sunday</em></span>]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/tstxwb?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Cinthie, Amir Alexander, Snad, Jenifa Mayanja, Edan</u></a> [PR] [11p-4a]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/esjxfc?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26">Tom Peters, Gbenga, Jen Dm</a> [Rawhide] [9p-4a]</div></div>
+</td>
+</tr>
+</tbody>
+</table><table style="
+table-layout: fixed;
+width: 100%;
+" eo-block="divider" role="presentation" aria="hidden" width="100%" bgcolor="">
+<tbody>
+<tr>
+<td style="min-width:100%;padding-top:15px; padding-bottom:15px;">
+<table style="border-top: 1px rgb(220, 214, 209); border-collapse: collapse; width: 100%;" cellspacing="0" cellpadding="0" border="0" align="center">
+<tbody>
+<tr>
+<td>
+<span></span>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table><table class="container" style="margin-bottom: 5px;margin-top: 5px;" eo-block="image" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="hero" style="border-collapse: collapse; border-spacing: 0; margin: 0;padding: 0;" valign="top" align="center">
+<img src="https://gallery.eomail4.com/62a6a8da-856c-11ee-aacc-278c4c25eb7d%2F01a0a675-5246-760b-9c11-02da85b2aaad.png" style="
+width: 100%;
+max-width: 100%;
+object-fit: cover;
+padding: 0;
+outline: none;
+border: none;
+display: block;
+" width="620">
+</td>
+</tr>
+</tbody>
+</table><table class="container" style="margin-bottom: 5px;margin-top: 5px;" eo-block="image" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="hero" style="border-collapse: collapse; border-spacing: 0; margin: 0;padding: 0;" valign="top" align="center">
+<a href="https://funqtion.app/events/8kj52y?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26" target="_blank"><img src="https://gallery.eomail4.com/62a6a8da-856c-11ee-aacc-278c4c25eb7d%2F01a2163f-102d-77f0-8aa2-5dbcad26e507.jpg" style="
+width: 100%;
+max-width: 100%;
+object-fit: cover;
+padding: 0;
+outline: none;
+border: none;
+display: block;
+" width="620"></a>
+</td>
+</tr>
+</tbody>
+</table><table class="container" style="margin-bottom: 5px;margin-top: 5px;" eo-block="image" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="hero" style="border-collapse: collapse; border-spacing: 0; margin: 0;padding: 0;" valign="top" align="center">
+<a href="https://funqtion.app/events/2w43d3?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26" target="_blank"><img src="https://gallery.eomail4.com/62a6a8da-856c-11ee-aacc-278c4c25eb7d%2F01a21643-be49-71ad-8429-d5ceaf32f0a8.jpeg" style="
+width: 100%;
+max-width: 100%;
+object-fit: cover;
+padding: 0;
+outline: none;
+border: none;
+display: block;
+" width="620"></a>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 15px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/g44y3t?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Sunday Service</u></a> [Tauceti, Lea Node] [TBA] [3a-12p]</div><div><br></div><div>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/1j884x?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Theo Parrish</u></a> [Nowadays] [3-11p]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/yffxfa?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Casa Calle</u></a> [Jacky Sommer, S4m23] [Nightmoves] [8p-3a]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/g6f7qx?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Theoretic, Jen Dm</u></a> [Animal] [4p-4a]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/8dgs3n?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Eli Escobar, Jen Cardini</u></a> [PR] [4-10p]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/dwrd9k?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Love Sensation</u></a> [Manny Ward, DJ Lina] [Rawhide] [6p-2a]</div></div>
+</td>
+</tr>
+</tbody>
+</table><table style="
+table-layout: fixed;
+width: 100%;
+" eo-block="divider" role="presentation" aria="hidden" width="100%" bgcolor="">
+<tbody>
+<tr>
+<td style="min-width: 100%; padding: 15px 0px;">
+<table style="border-top: 1px rgb(220, 214, 209); border-collapse: collapse; width: 100%;" cellspacing="0" cellpadding="0" border="0" align="center">
+<tbody>
+<tr>
+<td>
+<span></span>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table><table class="container" style="margin-bottom: 5px;margin-top: 5px;" eo-block="image" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="hero" style="border-collapse: collapse; border-spacing: 0; margin: 0;padding: 0;" valign="top" align="center">
+<img src="https://gallery.eomail4.com/62a6a8da-856c-11ee-aacc-278c4c25eb7d%2F01a0a675-f6c1-7dcc-b04e-14e9a51d374f.png" style="
+width: 100%;
+max-width: 100%;
+object-fit: cover;
+padding: 0;
+outline: none;
+border: none;
+display: block;
+" width="620">
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 15px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/jbphb6?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>86'd - A Queer Industry Night</u></a> [Animal] [4p-4a]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/x2xrzn?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Natalia &amp; Friends</u></a> [Beyblade Shawty, Syd, DJ Freedem, Bassbear!!, Bojaq, Djholiday] [Bossa] [8p-4a]</div></div>
+</td>
+</tr>
+</tbody>
+</table><table class="container" style="margin-bottom: 5px;margin-top: 5px;" eo-block="image" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="hero" style="border-collapse: collapse; border-spacing: 0; margin: 0;padding: 0;" valign="top" align="center">
+<img src="https://gallery.eomail4.com/62a6a8da-856c-11ee-aacc-278c4c25eb7d%2F01a0a676-3a68-716e-b855-b6369d8c87c2.png" style="
+width: 100%;
+max-width: 100%;
+object-fit: cover;
+padding: 0;
+outline: none;
+border: none;
+display: block;
+" width="620">
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 15px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/1sbx9b?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Playplay</u></a> [Animal] [8p-4a]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/46vx70?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>The Hardest Techno 5</u></a> [Bossa] [10p-4a]</div></div>
+</td>
+</tr>
+</tbody>
+</table><table class="container" style="margin-bottom: 5px;margin-top: 5px;" eo-block="image" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="hero" style="border-collapse: collapse; border-spacing: 0; margin: 0;padding: 0;" valign="top" align="center">
+<img src="https://gallery.eomail4.com/62a6a8da-856c-11ee-aacc-278c4c25eb7d%2F01a0a676-7a9b-7278-93db-e76bfae17c15.png" style="
+width: 100%;
+max-width: 100%;
+object-fit: cover;
+padding: 0;
+outline: none;
+border: none;
+display: block;
+" width="620">
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 15px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/f6af61?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>The Neuroscience Of Music, Drugs, And Brains In Sync</u></a> [Mxmax] [Ernest Records] [7-10p] [<span style="font-size: 14px;"><em>We'll trace the math underneath the music (fractal structure, wave dynamics) up through the psychology of the dance floor, and into the clinic, where music is increasingly used as part of psychedelic-assisted therapy.</em></span>]</div><div><br></div><div>+&nbsp;<a target="_blank" rel="noopener noreferrer nofollow" href="https://lightandsound.design/e/120226">Electronic Atlantis</a> [Ali Berger, Gladstone Deluxe, Ddatadata, Secret Grapes, Julie Hill] [L&amp;SD] [7-11p]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/sgazst?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Filthy Animal</u></a> [Princess Peggie] [Animal] [7p-4a]</div><div><br>+ <a target="_blank" rel="noopener noreferrer nofollow" href="https://funqtion.app/e/9t2j3g?utm_source=tq&amp;utm_medium=email&amp;utm_campaign=tq-2026-11-26"><u>Panatekk: Detroit Worldwide Legacy</u></a> [Saintclair, Lafhomme] [Bossa] [10p-4a]</div></div>
+</td>
+</tr>
+</tbody>
+</table><table style="
+table-layout: fixed;
+width: 100%;
+" eo-block="divider" role="presentation" aria="hidden" width="100%" bgcolor="">
+<tbody>
+<tr>
+<td style="min-width:100%;padding-top:15px; padding-bottom:15px;">
+<table style="border-top: 1px rgb(220, 214, 209); border-collapse: collapse; width: 100%;" cellspacing="0" cellpadding="0" border="0" align="center">
+<tbody>
+<tr>
+<td>
+<span></span>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table><table class="container" style="margin-bottom: 5px;margin-top: 5px;" eo-block="image" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="hero" style="border-collapse: collapse; border-spacing: 0; margin: 0;padding: 0;" valign="top" align="center">
+<img src="https://gallery.eomail4.com/62a6a8da-856c-11ee-aacc-278c4c25eb7d%2F01a0a676-c98c-7d33-a91f-2ab783a61d35.png" style="
+width: 100%;
+max-width: 100%;
+object-fit: cover;
+padding: 0;
+outline: none;
+border: none;
+display: block;
+" width="620">
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 8px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><strong>+ Berlin +</strong></div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://firstfloor.substack.com/p/why-did-kraftwerk-berlin-let-an-ai"><strong>Why Did Kraftwerk Berlin Let an AI Weapons Developer Inside Its Walls?</strong></a> [First Floor] "Kraftwerk hosted another eyebrow-raising event last month, the <a target="_blank" rel="noopener noreferrer nofollow" href="https://summit.invest-in-germany.com/#">Invest in Germany Summit</a>, which had a roster of speakers that included right-wing chancellor Friedrich Merz and several ministers from his cabinet, along with the CEOs of companies like Siemens, Deutsche Bank, Commerzbank and Blackrock, which have all faced allegations of unethical behavior and / or business practices."</div><div><br></div><div>"Within music circles, the activities of specific weapons manufacturers are rarely discussed in detail, but Helsing is an exception, thanks to its ties to Spotify co-founder and former CEO Daniel Ek. It was only last year that Ek—who serves as Helsing’s chairman—spearheaded a <a target="_blank" rel="noopener noreferrer nofollow" href="https://helsing.ai/newsroom/helsing-raises-eur600m-to-invest-in-european-technological-sovereignty">€600 million funding round</a> for the company via his investment firm Prima Materia, and his enthusiastic involvement in weapons development and military AI has prompted widespread criticism from artists and consumers alike."</div><div><br></div><div>"Kraftwerk has <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.instagram.com/p/Df7pz50lLd4/?img_index=1">stated</a> that accepting the booking was a “serious mistake” and that an “arms manufacturer should have never been permitted to hold an event at Kraftwerk.” The venue also pledged to donate all rental income from the event to Doctors Without Borders, and committed to not only restructuring Kraftwerk management to “better reflect the cultural organisations that have built and sustained this space over the years,” but to establish both clear criteria for future commercial rentals and a more transparent decision-making structure."</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.heistberlin.com/abandonment-issues-death-undead-life-tacheles-ralph-tharayil-ido-nahari/"><strong>Abandonment Issues: The Death and Undead Life of Tacheles</strong></a> [Heist]&nbsp;"What the misfortunes of the site illustrate is what Berlin has come to value as culture. In the wake of the eviction in 2012, what had once been a living artistic community could now be understood as a site awaiting redevelopment. In the logic of gentrification, the very conditions that produced Tacheles’s cultural significance become evidence that the place has <a target="_blank" rel="noopener noreferrer nofollow" href="https://failedarchitecture.com/tacheles-in-ruins/">outlived its purpose</a>."</div></div>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 8px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><strong>+ New York +</strong></div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://ra.co/news/86471"><strong>Rachael Pazdan named New York's first executive director of music</strong></a> [Rachael Pazdan has been appointed New York City's first executive director of music, a newly created role within the Mayor's Office of Media and Entertainment (MOME).] [RA] "The former Le Poisson Rouge music director will lead city efforts to support live music, ease the staging of outdoor events and expand industry opportunities across the five boroughs."</div><div><br></div><div>"It follows Eric Thor's <a target="_blank" rel="noopener noreferrer nofollow" href="https://ra.co/news/86405">appointment</a> as director of New York's Office of Nightlife. Thor, a former co-chair of the city's chapter of the Democratic Socialists of America, said that "nightlife is for everyone, from clubs to queer spaces to immigrant-run venues," in his opening statement."</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.gaycities.com/articles/108428/grown-up-vibes-great-wine-are-a-speciality-at-brooklyns-newest-gay-owned-spot/"><strong>Grown-up vibes &amp; great wine at Saint James Libations</strong></a> [269 Stanhope St in Bushwick] [GayCities] "Black queer women-owned spaces are sparse, more essential than ever, and "<a target="_blank" rel="noopener noreferrer nofollow" href="https://gothamist.com/arts-entertainment/lesbian-wine-bars-are-having-a-moment-in-new-york-city">having a moment," according to Gothamist</a>. It's one of the 36 queer women-owned spots <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.lesbianbarproject.com/">recognized by The Lesbian Bar Project</a>."</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.instagram.com/p/Dfxetrwm9T-/"><strong>In Brooklyn, A Music Venue Became A Launchpad For Experimental Games</strong></a> [At Wonderville, custom arcade games, live music and local artists come together. Behind the free arcade is a story of collaboration rooted in the city's independent music scene] [Creative Scenes Network]</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.grubstreet.com/article/sea-thai-williamsburg-closes.html"><strong>Good-bye to Sea Thai, a Relic From a Different Williamsburg</strong></a> [Grub Street] "When Sea Thai opened on North 6th St in 2002, the restaurant joined a corridor of indie-music venues, art spaces, and late-night kitchens. As each of those early-2000s ventures closed to make way for a Chanel boutique, an Hermès store, and a members-only club partly owned by a Swiss luxury watch brand, Sea endured, serving lychee martinis and chicken-basil lettuce wraps while a DJ spun dance hits next to a Buddha statue."</div></div>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 8px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><strong>+ Chicago +</strong></div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://chicagoreader.com/city-life/the-last-days-of-funkstick/"><strong>The last days of FunkStick</strong></a> [The sweaty, sleazy, all-vinyl queer disco party became a nightlife mainstay and gave me the nerve to go out alone.] [Chicago Reader]</div></div>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 8px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><strong>+ New Orleans +</strong></div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.bestofneworleans.com/culture/music/bouffant-bouffant-on-gimme-a-reason-warehouse-parties-and-learning-to-dj-in-dive-bars/article_482339e3-f991-5865-9ff7-c0e8cbf0b9aa.html"><strong>Bouffant Bouffant on Gimme a Reason, Warehouse Parties and Learning to DJ in Dive Bars</strong></a> [Gambit] "I make these very big posters that I hang at the door that say, “This is a gay party.” I started doing that because there would be these bros who heard Poor Boys was a crazy place to go party at night, and they would come in and get inside the bar and it’s a gauntlet of shirtless gay dudes. And they’re rushing back to the door wanting their money back."</div><div><br></div><div>"Bigger parties aren’t necessarily always better parties. Sometimes the smallness of a room has some magic you can never replicate inside of a big room."</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://gayety.com/capt-marys-lesbian-bar-new-orleans-marigny"><strong>Capt. Mary’s Pub Puts a Lesbian Bar Back in Charlene’s Old Marigny Space</strong></a> [Gayety] Charlene Schneider, a gay rights activist, opened Charlene's in December 1977. Charlene's closed in 1999. Schneider passed away in 2006.</div></div>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 8px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><strong>+ Palestine +</strong></div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://hyperallergic.com/the-venice-biennales-sham-awards-cannot-artwash-genocide/"><strong>The Venice Biennale's Sham Awards Cannot Artwash Genocide</strong></a> [This year’s historic actions demonstrated that Israel’s unspeakable assault on Palestine will not be ignored] [Hyperallergic] "The power of boycott has never been greater. We continue to remake the Venice Biennale, the modern world exhibition, from Walter Benjamin's "place of pilgrimage to the commodity fetish" into a site of struggle."</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.pastemagazine.com/music/ed-sheeran/ed-sheeran-fans-turned-away-from-concert-in-chile-for-wearing-palestine-shirts"><strong>Ed Sheeran fans turned away from concert in Chile for wearing Palestine shirts</strong></a> [Two fans attending the first night of Sheeran's two-day run at Estadio Bicentenario de la Florida were reportedly told to change their attire or leave.] [Paste]</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://ra.co/news/86453"><strong>Portishead remove music from streaming platforms in Israel</strong></a> [RA] "The British band's three studio albums can no longer be streamed in the country on Spotify, Apple Music or the band's official YouTube channel."</div></div>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 8px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><strong>+ Singapore +</strong></div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.dazeddigital.com/music/article/71401/1/-singapore-s-club-kids-pray-at-the-bussy-temple-south-east-asia-queer-nightlife"><strong>‘What if Eve wanted to sin?’: A night at Singapore’s Bussy Temple</strong></a> [The club night hosts ambitious, boundary-pushing events, rooted in a desire to see more trans and fem-led nightlife in south-east Asia] [Dazed] "It’s not uncommon to hear raving described as an act of resistance or a spiritual experience. But few embody these ideas as deeply as trans and fem-led Singaporean nightlife collective, <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.instagram.com/bussytemple/?hl=en">Bussy Temple</a>, whose events sit halfway between rave and performance art, weaving rich transhumanist and south-east Asian mythology over booming techno and hardcore beats. And at the centre of each event is a literal altar: the Temple of Buss."</div></div>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 8px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><strong>+ Books +</strong></div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://ra.co/news/86455"><strong>New Burial book announced</strong></a> [RA] "<em>Burial – Leaving the 20th Century</em> explores the elusive South London producer's music through the lens of hauntology, rave culture and the fading cultural promise of the 20th century. Drawing connections between Burial's work and the writing of the late <a target="_blank" rel="noopener noreferrer nofollow" href="https://ra.co/news/37853">Mark Fisher</a>, it examines the influence of jungle, dub and ambient music, alongside artists including Massive Attack, Kraftwerk and William Basinski."</div></div>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 8px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><strong>+ GTA VI +</strong></div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://ra.co/news/86437"><strong>Here are 70-plus electronic artists who feature on GTA VI</strong></a> [From Justice's score to Palms Trax on the mic and a CircoLoco station, here's every electronic act we could find in Rockstar's magnum opus.] [RA]</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.them.us/entertainment/gta-6-trans-furry-panic"><strong>Grand Theft Auto 6 Makes a Mockery Out of Right-Wing Anti-Trans Hysteria</strong></a> [The smash-hit video game also makes fun of the conservative panic over furries] [them] [<a target="_blank" rel="noopener noreferrer nofollow" href="https://www.welcomejpeg.com/p/attending-nycs-first-ever-furry-convention">Attending NYC’s First-Ever Furry Convention</a>]</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.them.us/entertainment/gta-6-jason-cal-bed-scene"><strong>Streamers Are Losing It Over the GTA 6 Protagonist Sleeping Next to Another Man</strong></a>&nbsp;[them]</div></div>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 8px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><strong>+ Enshittification +</strong></div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://I Listened to ‘Sandstorm’ Through a Sex Toy"><strong>I Listened to ‘Sandstorm’ Through a Sex Toy</strong></a> [As "Airpods for your ass," the Groove Thing is more concert experience than climax.] [404] "You don’t really realize how much downtime there is in the song “Sandstorm” by Darude until you’re waiting for the bass to drop while it’s playing inside your vagina."</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.them.us/news/grindrs-on-prep-filter"><strong>People Are Calling Grindr’s “On PrEP” Filter Test Flagrantly Exclusionary of People Living With HIV</strong></a> [them] "The PrEP filter has existed since 2025 under another name and is also the last filter available on the app, after allowing users to filter by age, sexual position, photos, tribes, body types, height and weight."</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://ra.co/news/86467"><strong>'Bye AI music': TIDAL announces ban of AI-generated music</strong></a> [RA] "43 percent of music delivered to TIDAL over the past 90 days was identified as AI-generated, while 96 percent of AI-generated tracks received no plays. Users of the service have long complained that the DSP was overwhelmed by AI impersonations of popular musicians."</div></div>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 8px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><strong>+ History +</strong></div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://thequietus.com/interviews/strange-world-of/suzanne-ciani-best-music/"><strong>The Strange World of… Suzanne Ciani</strong></a> [Quietus] "Her position at the forefront of cutting edge technologies over several decades means that she has been able to womansplain many aspects of modular synthesis and music production – she has led workshops and lectures around the world. She wrote a sci-fi opera score, won Grammy nominations for five New Age albums, designed sound effects for a pinball machine and released underground tracks featuring the pitch-shifted voice of her gay male alter-ego, Steve, over beats provided by Peter Baumann from Tangerine Dream. [...]&nbsp;Here she discusses ten points of entry into her varied and exciting back catalogue."</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://thecaftanchronicles.substack.com/p/mario-diaz-56-started-the-joyfully"><strong>Mario Diaz, 56, Started the Joyfully Filthy Y2K-Era NYC Gay Bar The Cock. Now He Dresses His Go-Go Boys For The L.A. Bash Hot Dog Sundays</strong></a> [He ran away from home to be a teenage Seattle rave thrower, <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.interviewmagazine.com/culture/an-oral-history-of-the-cock-nycs-sexiest-sloppiest-gay-bar">then became NYC’s raunchy king of late ’90s queer East Village nightlife</a> and now hosts a lewk-filled L.A. party but is still in bed by 10pm.] [The Caftan Chronicles] "<a target="_blank" rel="noopener noreferrer nofollow" href="https://www.aetv.com/articles/how-grisly-killing-ended-nyc-club-kids-era">Michael Alig</a> and I did not care for each other. I could smell his darkness the moment I met him. I never understood why people like him so much, then I quickly realized it was because he was feeding them drugs all the time. He was ugly and would do terrible things, like peeing in glasses and having his friends drink it. And the club-kid scene was so narcissistic and druggy. That’s not where my heart was."</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.lgbtqnation.com/2026/11/i-ran-a-mafia-backed-gay-nightclub-during-the-aids-crisis-didnt-talk-about-it-for-30-years/"><strong>I ran a mafia-backed gay nightclub during the AIDS crisis &amp; didn’t talk about it for 30 Years</strong></a> [I entered the nightlife operation of a Mafia-connected family in 1990. I worked in two of their clubs, and after two years, I convinced them to let me turn one of their failing bars into Club Chameleon.] [LGBTQ Nation] "So much of gay life required holding conflicting truths. You could fear the police and still know individual officers who protected you. You could depend on men connected to organized crime while understanding they weren’t running a charity. You could know a nightclub was a business built to make money and still understand that, for the people dancing inside it, it was something far more important and necessary."</div></div>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding: 8px 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><strong>+ R.I.P. +</strong></div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://ra.co/news/86457"><strong>Legendary Detroit house artist Delano Smith dies</strong></a> [One of Detroit's earliest house DJs and a key figure in the city's club scene, he cofounded <a target="_blank" rel="noopener noreferrer nofollow" href="https://ra.co/record-label.aspx?id=3248">Mixmode Recordings</a> and the <a target="_blank" rel="noopener noreferrer nofollow" href="https://ra.co/podcast/227">Detroit Beatdown</a> collective] [RA] "He&nbsp;played alongside the late <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.out.com/out-exclusives/2018/8/30/ephemeral-legacy-detroit-music-legend-ken-collier">Ken Collier</a>, whose approach to programming had a formative influence on him. [...] More than a DJ or producer, Delano was a cultural ambassador, mentor and guardian of Detroit's musical heritage. Jeff Mills described his influence as reaching nearly the entire techno generation." [<a target="_blank" rel="noopener noreferrer nofollow" href="https://soundcloud.com/resident-advisor/ra914-delano-smith">RA.914 Delano Smith</a>]</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://ra.co/news/86462"><strong>Ian Hind, Windsor DJ, producer and sound engineer, dies</strong></a> [Alan Oldham paid tribute to Hind amidst what he described as the "saddest year ever in the Detroit area"] [RA] "Hind emerged from Windsor's electronic music scene in the late '90s. Across the river from Detroit, the Canadian border city had become a second home for techno after Richie Hawtin and John Acquaviva launched Plus 8. Hind played regularly at local clubs like the Underground, the Amsterdam and the Platinum."</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://ra.co/news/86444"><strong>Kenny 'Jammin' Jason, Chicago house pioneer and Hot Mix 5 member, dies</strong></a> [RA] "Formed in 1981, the Hot Mix 5 comprised Jason, Farley, Mickey "Mixin" Oliver, Ralphi Rosario and Scott "Smokin" Silz. Broadcasting on Chicago station WBMX, the group helped bring house from the city's clubs to a much wider audience through its pioneering radio mixes. Their broadcasts became an important part of the genre's early development, introducing listeners to the sounds and techniques emerging from the underground and helping spread the music beyond the city."</div><div><br></div><div><strong>+ </strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://cdm.link/jamaica-suk-producer-dj-and-friend-has-died/"><strong>Jamaica Suk, producer, DJ, and friend, has died</strong></a> [CDM]&nbsp; "Jamaica shared so much love through the music world, from her own Gradient label to a life lived constantly playing — in rock and metal bands, jazz, and techno, across northern California and Berlin and internationally. She was a regular and unforgettable presence at RSO, Radion, Tresor, Melkweg, Basement, Renate, about blank, and many others. She was a long-time resident at Pornceptual, including one Boiler Room stream that was too hot to handle for YouTube. And she was a prolific producer, with a blend of hypnotic, groovy, and hard industrial elements that were instantly recognizable as her personality and warmth."</div></div>
+</td>
+</tr>
+</tbody>
+</table><table style="
+table-layout: fixed;
+width: 100%;
+" eo-block="divider" role="presentation" aria="hidden" width="100%" bgcolor="">
+<tbody>
+<tr>
+<td style="min-width:100%;padding-top:15px; padding-bottom:15px;">
+<table style="border-top: 1px rgb(220, 214, 209); border-collapse: collapse; width: 100%;" cellspacing="0" cellpadding="0" border="0" align="center">
+<tbody>
+<tr>
+<td>
+<span></span>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table><table class="container" style="margin-bottom: 5px;margin-top: 5px;" eo-block="image" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="hero" style="border-collapse: collapse; border-spacing: 0; margin: 0;padding: 0;" valign="top" align="center">
+<a href="https://www.instagram.com/p/DgNeNkbDRU3/?img_index=4" target="_blank"><img src="https://gallery.eomail4.com/62a6a8da-856c-11ee-aacc-278c4c25eb7d%2F01a21f55-6051-7ebc-abf2-b6fe38016315.jpeg" style="
+width: 100%;
+max-width: 100%;
+object-fit: cover;
+padding: 0;
+outline: none;
+border: none;
+display: block;
+" width="620"></a>
+</td>
+</tr>
+</tbody>
+</table><table style="
+table-layout: fixed;
+width: 100%;
+" eo-block="divider" role="presentation" aria="hidden" width="100%" bgcolor="">
+<tbody>
+<tr>
+<td style="min-width:100%;padding-top:15px; padding-bottom:15px;">
+<table style="border-top: 1px rgb(220, 214, 209); border-collapse: collapse; width: 100%;" cellspacing="0" cellpadding="0" border="0" align="center">
+<tbody>
+<tr>
+<td>
+<span></span>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table><table class="container" style="margin-bottom: 5px;margin-top: 5px;" eo-block="image" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="hero" style="border-collapse: collapse; border-spacing: 0; margin: 0;padding: 0;" valign="top" align="center">
+<img src="https://gallery.eomail4.com/62a6a8da-856c-11ee-aacc-278c4c25eb7d%2F01a0a677-298b-7cb4-a43f-fe13d84d4b5f.png" style="
+width: 100%;
+max-width: 100%;
+object-fit: cover;
+padding: 0;
+outline: none;
+border: none;
+display: block;
+" width="620">
+</td>
+</tr>
+</tbody>
+</table><table class="container" style="margin-bottom: 5px;margin-top: 5px;" eo-block="image" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="hero" style="border-collapse: collapse; border-spacing: 0px; margin: 0px; padding: 0px;" valign="top" align="center">
+<a href="https://x.com/booktycoon/status/2125720334884286931" target="_blank"><img src="https://gallery.eomail4.com/62a6a8da-856c-11ee-aacc-278c4c25eb7d%2F01a21f4c-9a46-7f07-98d9-501912d1b8aa.png" style="
+width: 100%;
+max-width: 100%;
+object-fit: cover;
+padding: 0;
+outline: none;
+border: none;
+display: block;
+" width="620"></a>
+</td>
+</tr>
+</tbody>
+</table><table style="
+table-layout: fixed;
+width: 100%;
+" eo-block="divider" role="presentation" aria="hidden" width="100%" bgcolor="">
+<tbody>
+<tr>
+<td style="min-width: 100%; padding-top: 75px; padding-bottom: 0px;">
+<table style="border-top: 1px rgb(220, 214, 209); border-collapse: collapse; width: 100%;" cellspacing="0" cellpadding="0" border="0" align="center">
+<tbody>
+<tr>
+<td>
+<span></span>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table><table class="container" style="margin-bottom: 5px;margin-top: 5px;" eo-block="image" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="hero" style="border-collapse: collapse; border-spacing: 0; margin: 0;padding: 0;" valign="top" align="center">
+<img src="https://gallery.eomail4.com/62a6a8da-856c-11ee-aacc-278c4c25eb7d%2F01a0a677-6833-793c-8215-95e4180bb655.png" style="
+width: 100%;
+max-width: 100%;
+object-fit: cover;
+padding: 0;
+outline: none;
+border: none;
+display: block;
+" width="620">
+</td>
+</tr>
+</tbody>
+</table><table style="
+table-layout: fixed;
+width: 100%;
+" eo-block="divider" role="presentation" aria="hidden" width="100%" bgcolor="">
+<tbody>
+<tr>
+<td style="min-width: 100%; padding-top: 75px; padding-bottom: 0px;">
+<table style="border-top: 1px rgb(220, 214, 209); border-collapse: collapse; width: 100%;" cellspacing="0" cellpadding="0" border="0" align="center">
+<tbody>
+<tr>
+<td>
+<span></span>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding-top: 0px; padding-bottom: 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><a target="_blank" rel="noopener noreferrer" href="http://technoqueers.com/"><span class="eo-link-wrapper" style="font-size: 12px;">+ Subscribe +</span></a></div></div>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding-top: 0px; padding-bottom: 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><a target="_blank" rel="noopener noreferrer nofollow" href="{{UnsubscribeURL}}"><span style="font-size: 12px;">+ Unsubscribe&nbsp;+</span></a></div></div>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding-top: 0px; padding-bottom: 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><a target="_blank" rel="noopener noreferrer" href="https://opencollective.com/technoqueers"><span style="font-size: 12px;">+ Donate&nbsp;+</span></a></div></div>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding-top: 0px; padding-bottom: 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><a target="_blank" rel="noopener noreferrer" href="https://www.wearecomposite.co/"><span class="eo-link-wrapper" style="font-size: 12px;">Designed by Composite</span></a></div></div>
+</td>
+</tr>
+</tbody>
+</table><table role="presentation" eo-block="text" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="" align="center">
+<tbody>
+<tr>
+<td class="container" style="padding-top: 0px; padding-bottom: 0px;">
+<div class="text-block fr-inner" style="line-height: 1;"><div style="text-align: center;"><span style="font-size: 12px;">{{SenderInfo}}</span></div></div>
+</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody>
+</table>
+</body></html>
